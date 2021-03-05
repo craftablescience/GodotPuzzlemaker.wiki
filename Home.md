@@ -8,4 +8,5 @@ Planned pages:
 - Properties format explanation (❌)
 - Resource pack creation tutorial (❌)
 - Entity creation tutorial (❌)
+- Using the logic system (❌)
 - Useful keybinds (❌)
