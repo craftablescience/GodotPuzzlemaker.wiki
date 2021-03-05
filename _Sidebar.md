@@ -1,5 +1,5 @@
 ### Tutorials
-- Creating a Resource Pack
+- [Creating a Resource Pack](https://github.com/craftablescience/GodotPuzzlemaker/wiki/Creating-a-Resource-Pack)
 - Creating an Entity
 - Using the Logic System
 
