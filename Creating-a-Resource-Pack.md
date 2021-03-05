@@ -1,0 +1,91 @@
+# Work In Progress: All information is subject to change while in alpha stage.
+
+Resource packs are a useful way to add textures and entities en masse, and share them. They have been a feature of the application since version `0.8.2-alpha`.
+
+You can also (ab)use them to create custom editor categories.
+Let's see how they work.
+
+***
+
+Here is the file structure for a standard resource pack:
+```
+resource_pack.zip/
+/pack_manifest.json
+/category_name/textures/...
+/category_name/entities/...
+```
+A resource pack is a ZIP file, with a `pack_manifest.json` file at the root.
+If you are having problems getting your pack to work, make sure you are not zipping a folder. Here is why:
+```
+resource_pack.zip/resource_pack/... (❌)
+resource_pack.zip/... (✅)
+```
+Key takeaway: The resource pack data **MUST** be at the root of the resource pack zip.
+
+***
+
+Let's see how to make the manifest. Here is an example:
+
+```json
+{
+  "category": {
+    "id": "category_id",
+    "name": "category_name"
+  },
+  "textures": [
+    {
+      "id": "texture_id",
+      "name": "texture_name",
+      "path": "path/to/file.png",
+      "portal2_path": {
+        "builtin": null,
+        "vtf": "path/to/file.vtf",
+        "vmt": "path/to/file.vmt"
+      }
+    }
+  ],
+  "entities": [
+    {
+      "id": "entity_id",
+      "name": "entity_name",
+      "path": "path/to/file.scn",
+      "portal2_equivalent": "portal2_entity_name"
+    }
+  ]
+}
+```
+
+Let's walk though it step by step.
+
+***
+
+- _Category (Mandatory)_: Accepts a dictionary. This section defines the custom category the resource pack will be placed in.
+  - _ID (Mandatory)_: Accepts a string, which cannot be `builtin` or `usercustom`, and must be lowercase without spaces.
+    This is what your category's internal ID is.
+  - _Name (Mandatory)_: Accepts a string. This is what the user sees in the UI.
+
+- _Textures (Mandatory)_: Accepts a list of dictionaries. This section defines the textures present in the resource pack. If you are making a pack with no textures, assign it an empty list.
+  - Each dictionary represents one texture. Each texture can have the following properties:
+    - _ID (Mandatory)_: Accepts a string, which must be lowercase without spaces. This is what your texture's internal ID is.
+    - _Name (Mandatory)_: Accepts a string. This is what the user sees in the UI.
+    - _Path (Mandatory)_: Accepts a string. The path to the texture.
+      It is automatically prefixed with `category_id/textures/` when loading the manifest file.
+    - _Portal 2 Path (Optional)_: Accepts a dictionary. Defines the texture to use when exporting to Portal 2.
+      If not present or null, all subfields are optional. Additionally, the texture will not export along maps to Portal 2.
+      This field may not be required in future.
+      - _Built-in (Mandatory | Optional)_: Accepts a string. If VTF and VMT fields are not present or null, it is Mandatory, otherwise it is Optional.
+        It should be the path to the texture (such as "TOOLS/TOOLSNODRAW"). The texture will NOT be rescaled on export,
+        in contrast to the VTF and VMT fields.
+      - _VTF and VMT (Optional | Mandatory)_: Accepts a string. If Built-in is not present or null, they are Mandatory, otherwise they are Optional.
+        They take priority over Built-in if defined and nonnull. VTF is the path to the VTF file, and VMT is the path to the VMT file.
+
+- _Entities (Mandatory)_: Accepts a list of dictionaries. This section defines the entities present in the resource pack.
+  If you are making a pack with no entities, assign it an empty list.
+  - Each dictionary represents one entity. Each entity can have the following properties:
+    - _ID (Mandatory)_: Accepts a string, which must be lowercase without spaces. This is what your entity's internal ID is.
+    - _Name (Mandatory)_: Accepts a string. This is what the user sees in the UI.
+    - _Path (Mandatory)_: Accepts a string. The path to the entity. It is automatically prefixed with `category_id/entities/` when loading the manifest file.
+    - _Portal 2 Equivalent (Optional)_: Accepts a string. This is the entity to be replaced with when exporting to Portal 2.
+     Currently defined entities are `info_player_start` and `light`.
+     If you wish to add more entities, please fork the [VMFLib](https://github.com/craftablescience/vmflib-godot) addon this project depends on and make a pull request.
+     Leaving this entry blank means it will not export.
