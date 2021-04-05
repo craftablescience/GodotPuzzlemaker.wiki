@@ -74,7 +74,7 @@ Let's walk though it step by step.
       It is automatically prefixed with `category_id/textures/` when loading the manifest file.
     - _Portal 2 Path (Optional)_: Accepts a dictionary. Defines the texture to use when exporting to Portal 2.
       If not present or null, all subfields are optional. Additionally, the texture will not export along maps to Portal 2.
-      This field may not be required in future.
+      This field may be deprecated in future, if I figure out how to create VTF/VMTs programatically.
       - _Built-in (Mandatory | Optional)_: Accepts a string. If VTF and VMT fields are not present or null, it is Mandatory, otherwise it is Optional.
         It should be the path to the texture (such as "TOOLS/TOOLSNODRAW"). The texture will NOT be rescaled on export,
         in contrast to the VTF and VMT fields.
