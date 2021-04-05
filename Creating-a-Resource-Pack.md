@@ -10,9 +10,11 @@ Let's see how they work.
 Here is the file structure for a standard resource pack:
 ```
 resource_pack.zip/
-/pack_manifest.json
-/textures/...
-/entities/...
+    pack_manifest.json
+    textures/
+        ...
+    entities/
+        ...
 ```
 A resource pack is a ZIP file, with a `pack_manifest.json` file at the root.
 If you are having problems getting your pack to work, make sure you are not zipping a folder. Here is why:
