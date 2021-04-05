@@ -11,8 +11,8 @@ Here is the file structure for a standard resource pack:
 ```
 resource_pack.zip/
 /pack_manifest.json
-/category_name/textures/...
-/category_name/entities/...
+/textures/...
+/entities/...
 ```
 A resource pack is a ZIP file, with a `pack_manifest.json` file at the root.
 If you are having problems getting your pack to work, make sure you are not zipping a folder. Here is why:
@@ -87,5 +87,5 @@ Let's walk though it step by step.
     - _Path (Mandatory)_: Accepts a string. The path to the entity. It is automatically prefixed with `category_id/entities/` when loading the manifest file.
     - _Portal 2 Equivalent (Optional)_: Accepts a string. This is the entity to be replaced with when exporting to Portal 2.
      Currently defined entities are `info_player_start` and `light`.
-     If you wish to add more entities, please fork the [VMFLib](https://github.com/craftablescience/vmflib-godot) addon this project depends on and make a pull request.
-     Leaving this entry blank means it will not export.
+     If you wish to add more entities, please fork the [VMFLib](https://github.com/craftablescience/vmflib-godot) addon this project depends on and make a pull request. I will update the GodotPuzzlemaker repo accordingly.
+     Leaving this entry blank means it will not export to Portal 2.
