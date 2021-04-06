@@ -1,5 +1,3 @@
-# Work In Progress: All information is subject to change while in alpha stage.
-
 Resource packs are a useful way to add textures and entities en masse, and share them. They have been a feature of the application since version `0.8.2-alpha`.
 
 You can use them to create custom editor categories.
