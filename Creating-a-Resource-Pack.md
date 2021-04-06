@@ -101,4 +101,4 @@ Ensure your JSON is formatted properly. You can use a "linter" for this.
 You need to create the ZIP file without compression.
 
 On Windows, you can use a program called 7-Zip. Select all the files and folders to put into the archive in File Explorer, and right-click on them.
-Hover over `7-Zip` and click `Add to Archive...`. In the menu that appears, next to `Archive Format` select `zip`, and next to `Compresion Level` select `No Compression`. Then, create the archive.
+Hover over `7-Zip` and click `Add to Archive...`. In the menu that appears, next to `Archive Format` select `zip`, and next to `Compression Level` select `No Compression`. Then, create the archive.
