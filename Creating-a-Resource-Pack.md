@@ -94,11 +94,25 @@ Let's walk though it step by step.
 
 ***
 
-### Problem: When I import the resource pack, it says "Malformed JSON".
-Ensure your JSON is formatted properly. You can use a "linter" for this.
+### Problem: When I import my resource pack, it says "Malformed JSON".
+Solution: Ensure your JSON is formatted properly. You can use a "linter" for this.
 
-### Problem: When I import the resource pack, it loads forever!
-You need to create the ZIP file without compression.
+### Problem: When I import my resource pack, it loads forever!
+Solution: You need to create the ZIP file without compression.
 
 On Windows, you can use a program called 7-Zip. Select all the files and folders to put into the archive in File Explorer, and right-click on them.
 Hover over `7-Zip` and click `Add to Archive...`. In the menu that appears, next to `Archive Format` select `zip`, and next to `Compression Level` select `No Compression`. Then, create the archive.
+
+### Problem: My VTF/VMT files are not recognized by Portal 2. When I export to Portal 2, the compile log says I am "missing materials".
+Solution: The material name and VTF/VMT names must match. Specifically, the VTF/VMT names must look like this:
+```
+resourcepackidhere_textureidhere.vtf
+resourcepackidhere_textureidhere.vmt
+```
+Inside the VMT, the material name must look like this: `gpz/resourcepackidhere_textureidhere`.
+
+The VTF/VMT files may be in a subfolder of `resource_pack.zip/textures/`, but they must be in the `textures/` directory. Inside the pack manifest, there can be no leading slash `/` before the name of the VTF/VMT file.
+
+***
+
+Remember, you can look at how the editor's built-in resource pack is formatted if you are confused on any of these points.
