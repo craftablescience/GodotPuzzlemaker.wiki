@@ -4,9 +4,8 @@ This wiki is designed to familiarize yourself with the ins and outs of the appli
 
 ### Planned pages:
 
-- Save game format explanation (❌)
-- Properties format explanation (❌)
 - Resource pack creation tutorial (✅)
 - Entity creation tutorial (❌)
 - Using the logic system (❌)
 - Useful keybinds (❌)
+- Save game format explanation (❌)
