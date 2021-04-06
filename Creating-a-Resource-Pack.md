@@ -16,7 +16,7 @@ resource_pack.zip/
     entities/
         ...
 ```
-A resource pack is a ZIP file, with a `pack_manifest.json` file at the root.
+A resource pack is a ZIP file, with a `pack_manifest.json` file at the root. **Important: the ZIP file must be created without compression. See the bottom of this page for details.**
 If you are having problems getting your pack to work, make sure you are not zipping a folder. Here is why:
 ```
 resource_pack.zip/resource_pack/... (❌)
@@ -91,3 +91,12 @@ Let's walk though it step by step.
      Currently defined entities are `info_player_start` and `light`.
      If you wish to add more entities, please fork the [VMFLib](https://github.com/craftablescience/vmflib-godot) addon this project depends on and make a pull request. I will update the GodotPuzzlemaker repo accordingly.
      Leaving this entry blank means it will not export to Portal 2.
+
+### Problem: When I import the resource pack, it says "Malformed JSON".
+Ensure your JSON is formatted properly. You can use a "linter" for this.
+
+### Problem: When I import the resource pack, it loads forever!
+You need to create the ZIP file without compression.
+
+On Windows, you can use a program called 7-Zip. Select all the files and folders to put into the archive in File Explorer, and right-click on them.
+Hover over `7-Zip` and click `Add to Archive...`. In the menu that appears, next to `Archive Format` select `zip`, and next to `Compresion Level` select `No Compression`. Then, create the archive.
