@@ -92,6 +92,8 @@ Let's walk though it step by step.
      If you wish to add more entities, please fork the [VMFLib](https://github.com/craftablescience/vmflib-godot) addon this project depends on and make a pull request. I will update the GodotPuzzlemaker repo accordingly.
      Leaving this entry blank means it will not export to Portal 2.
 
+***
+
 ### Problem: When I import the resource pack, it says "Malformed JSON".
 Ensure your JSON is formatted properly. You can use a "linter" for this.
 
