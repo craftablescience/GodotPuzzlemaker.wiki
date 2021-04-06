@@ -7,5 +7,4 @@
 ---
 ### Resources
 - Keybinds
-- Properties config format
 - GPZ file format
